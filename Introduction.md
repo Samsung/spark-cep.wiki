@@ -101,7 +101,7 @@ Spark-CEP is built on >= Spark-1.3, you could change the Spark version in Build.
 To use Spark-CEP, put the packaged jar into your environment where Spark could access, you could use spark-submit --jars or other ways.
 
 
-###How to submit Spark-CEP job
+###Spark-CEP job submission sample
 
     {$SPARK_HOME}/bin/spark-submit \
      --class StreamHQL \
@@ -114,12 +114,17 @@ To use Spark-CEP, put the packaged jar into your environment where Spark could a
      --conf spark.default.parallelism=5 \
      lib/spark-streamsql-assembly-0.1.0-SNAPSHOT.jar \
      "{ \
-    \"kafka.zookeeper.quorum\": \"amber-zk.gbcl.net:2181/kafka\", \
+    \"kafka.zookeeper.quorum\": \"10.10.10.1:2181\", \
     \"redis.shards\": \"shard1\",\
-    \"redis.sentinels\": \"172.16.36.141:26379\",\
+    \"redis.sentinels\": \"10.10.10.2:26379\",\
     \"redis.database\": \"0\", \
     \"redis.expire.sec\": \"600\", \
     \"spark.sql.shuffle.partitions\": \"10\" \
     }" \
     sample_query \
     SELECT COUNT(DISTINCT t.duid) FROM stream_test OVER (WINDOW '300' SECONDS, SLIDE '5' SECONDS) AS t
+
+There are few arguments being passed to the Spark-CEP job.
+First, it requires zookeeper url for consuming stream from Kafka.
+Since it stores the result within a window to redis, it also requires Redis connection information.
+You can pass continuous query against a Kafka topic.
