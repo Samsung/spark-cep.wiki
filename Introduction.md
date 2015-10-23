@@ -83,18 +83,19 @@ Note: For time-based windowing join, the window size and sliding size should be 
 
 ###External Source API Support for Kafka
 
-streamSqlContext.command(
-  """
-    |CREATE TEMPORARY TABLE t_kafka (
-    |  word string
-    |)
-    |USING org.apache.spark.sql.streaming.sources.KafkaSource
-    |OPTIONS(
-    |  zkQuorum "localhost:2181",
-    |  groupId  "test",
-    |  topics   "aa:1",
-    |  messageToRow "org.apache.spark.sql.streaming.examples.MessageDelimiter")
-  """.stripMargin)
+    streamSqlContext.command(
+      """
+        |CREATE TEMPORARY TABLE t_kafka (
+        |  word string
+        |)
+        |USING org.apache.spark.sql.streaming.sources.KafkaSource
+        |OPTIONS(
+        |  zkQuorum "localhost:2181",
+        |  groupId  "test",
+        |  topics   "aa:1",
+        |  messageToRow "org.apache.spark.sql.streaming.examples.MessageDelimiter")
+      """.stripMargin)
+
 For more examples please checkout the examples.
 
 ###How to Build and Deploy
