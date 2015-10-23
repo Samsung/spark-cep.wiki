@@ -14,7 +14,7 @@ Spark-CEP provides following features:
 
 StreamSQLContext is the main entry point for all streaming sql related functionalities. StreamSQLContext can be created by:
 
-`    val ssc: StreamingContext
+'''    val ssc: StreamingContext
     val sqlContext: SQLContext
     
     val streamSqlContext = new StreamSQLContext(ssc, sqlContext)
@@ -22,7 +22,7 @@ StreamSQLContext is the main entry point for all streaming sql related functiona
     
     val ssc: StreamingContext
     val hiveContext: HiveContext
-`
+'''
 val streamSqlContext = new StreamSQLContext(ssc, hiveContext)
 Running SQL on DStreams
 
