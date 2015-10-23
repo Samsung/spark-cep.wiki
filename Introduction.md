@@ -96,12 +96,10 @@ Note: For time-based windowing join, the window size and sliding size should be 
         |  messageToRow "org.apache.spark.sql.streaming.examples.MessageDelimiter")
       """.stripMargin)
 
-For more examples please checkout the examples.
-
 ###How to Build and Deploy
 
-Streaming SQL is built with sbt, you could use sbt related commands to test/compile/package.
+Spark-CEP is built with sbt, you could use sbt related commands to test/compile/package.
 
-Streaming SQL is built on Spark-1.3, you could change the Spark version in Build.scala to the version you wanted, currently Streaming SQL can be worked with Spark version 1.3+.
+Spark-CEP is built on >= Spark-1.3, you could change the Spark version in Build.scala to the version you wanted, currently Spark-CEP can be worked with Spark version 1.3+.
 
-To use Streaming SQL, put the packaged jar into your environment where Spark could access, you could use spark-submit --jars or other ways.
+To use Spark-CEP, put the packaged jar into your environment where Spark could access, you could use spark-submit --jars or other ways.
