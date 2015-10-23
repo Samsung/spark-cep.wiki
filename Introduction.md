@@ -8,9 +8,9 @@ Spark-CEP provides following features:
 1. SQL API tightly-coupled with DStream
 
 
-#Quick Start
+##Quick Start
 
-Creating StreamSQLContext
+###Creating StreamSQLContext
 
 StreamSQLContext is the main entry point for all streaming sql related functionalities. StreamSQLContext can be created by:
 
@@ -76,7 +76,7 @@ sql(
   """.stripMargin)
 Note: For time-based windowing join, the window size and sliding size should be same for all the joined streams. This is the limitation of Spark Streaming.
 
-External Source API Support for Kafka
+###External Source API Support for Kafka
 
 streamSqlContext.command(
   """
@@ -92,7 +92,7 @@ streamSqlContext.command(
   """.stripMargin)
 For more examples please checkout the examples.
 
-How to Build and Deploy
+###How to Build and Deploy
 
 Streaming SQL is built with sbt, you could use sbt related commands to test/compile/package.
 
