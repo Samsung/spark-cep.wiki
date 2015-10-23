@@ -18,13 +18,15 @@ StreamSQLContext is the main entry point for all streaming sql related functiona
     val sqlContext: SQLContext
     
     val streamSqlContext = new StreamSQLContext(ssc, sqlContext)
-    Or you could use HiveContext to get full Hive semantics support, like:
+
+Or you could use HiveContext to get full Hive semantics support, like:
     
     val ssc: StreamingContext
     val hiveContext: HiveContext
 
     val streamSqlContext = new StreamSQLContext(ssc, hiveContext)
-    Running SQL on DStreams
+
+###Running SQL on DStreams
     
     case class Person(name: String, age: String)
 
@@ -43,7 +45,8 @@ StreamSQLContext is the main entry point for all streaming sql related functiona
     ssc.start()
     ssc.awaitTerminationOrTimeout(30 * 1000)
     ssc.stop()
-    Stream Relation Join
+
+###Stream Relation Join
     
     val userStream: DStream[User]
     streamSqlContext.registerDStreamAsTable(userStream, "user")
@@ -57,24 +60,25 @@ StreamSQLContext is the main entry point for all streaming sql related functiona
     historyItem.registerTempTable("history")
     sql("SELECT * FROM user JOIN item ON user.id = history.id").print()
 
-Time Based Windowing Join/Aggregation
+###Time Based Windowing Join/Aggregation
 
-sql(
-  """
-    |SELECT t.word, COUNT(t.word)
-    |FROM (SELECT * FROM test) OVER (WINDOW '9' SECONDS, SLIDE '3' SECONDS) AS t
-    |GROUP BY t.word
-  """.stripMargin)
+    sql(
+      """
+        |SELECT t.word, COUNT(t.word)
+        |FROM (SELECT * FROM test) OVER (WINDOW '9' SECONDS, SLIDE '3' SECONDS) AS t
+        |GROUP BY t.word
+      """.stripMargin)
+    
+    sql(
+      """
+        |SELECT * FROM
+        |  user1 OVER (WINDOW '9' SECONDS, SLIDE '6' SECONDS) AS u
+        |JOIN
+        |  user2 OVER (WINDOW '9' SECONDS, SLIDE '6' SECONDS) AS v
+        |ON u.id = v.id
+        |WHERE u.id > 1 and u.id < 3 and v.id > 1 and v.id < 3
+      """.stripMargin)
 
-sql(
-  """
-    |SELECT * FROM
-    |  user1 OVER (WINDOW '9' SECONDS, SLIDE '6' SECONDS) AS u
-    |JOIN
-    |  user2 OVER (WINDOW '9' SECONDS, SLIDE '6' SECONDS) AS v
-    |ON u.id = v.id
-    |WHERE u.id > 1 and u.id < 3 and v.id > 1 and v.id < 3
-  """.stripMargin)
 Note: For time-based windowing join, the window size and sliding size should be same for all the joined streams. This is the limitation of Spark Streaming.
 
 ###External Source API Support for Kafka
