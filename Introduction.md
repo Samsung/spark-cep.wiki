@@ -101,7 +101,7 @@ Spark-CEP is built on >= Spark-1.3, you could change the Spark version in Build.
 To use Spark-CEP, put the packaged jar into your environment where Spark could access, you could use spark-submit --jars or other ways.
 
 
-###Spark-CEP job submission sample
+####Spark-CEP job submission sample
 
     {$SPARK_HOME}/bin/spark-submit \
      --class StreamHQL \
