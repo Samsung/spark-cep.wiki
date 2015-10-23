@@ -14,48 +14,49 @@ Spark-CEP provides following features:
 
 StreamSQLContext is the main entry point for all streaming sql related functionalities. StreamSQLContext can be created by:
 
-`val ssc: StreamingContext`
-`val sqlContext: SQLContext`
+    val ssc: StreamingContext
+    val sqlContext: SQLContext
     
     val streamSqlContext = new StreamSQLContext(ssc, sqlContext)
     Or you could use HiveContext to get full Hive semantics support, like:
     
     val ssc: StreamingContext
     val hiveContext: HiveContext
-'''
-val streamSqlContext = new StreamSQLContext(ssc, hiveContext)
-Running SQL on DStreams
 
-case class Person(name: String, age: String)
+    val streamSqlContext = new StreamSQLContext(ssc, hiveContext)
+    Running SQL on DStreams
+    
+    case class Person(name: String, age: String)
 
-// Create an DStream of Person objects and register it as a stream.
-val people: DStream[Person] = ssc.socketTextStream(serverIP, serverPort)
-  .map(_.split(","))
-  .map(p => Person(p(0), p(1).toInt))
+    // Create an DStream of Person objects and register it as a stream.
+    val people: DStream[Person] = ssc.socketTextStream(serverIP, serverPort)
+      .map(_.split(","))
+      .map(p => Person(p(0), p(1).toInt))
+    
+    val schemaPeopleStream = streamSqlContext.createSchemaDStream(people)
+    schemaPeopleStream.registerAsTable("people")
+    
+    val teenagers = sql("SELECT name FROM people WHERE age >= 10 && age <= 19")
+    
+    // The results of SQL queries are themselves DStreams and support all the normal operations
+    teenagers.map(t => "Name: " + t(0)).print()
+    ssc.start()
+    ssc.awaitTerminationOrTimeout(30 * 1000)
+    ssc.stop()
+    Stream Relation Join
+    
+    val userStream: DStream[User]
+    streamSqlContext.registerDStreamAsTable(userStream, "user")
+    
+    val itemStream: DStream[Item]
+    streamSqlContext.registerDStreamAsTable(itemStream, "item")
+    
+    sql("SELECT * FROM user JOIN item ON user.id = item.id").print()
+    
+    val historyItem: DataFrame
+    historyItem.registerTempTable("history")
+    sql("SELECT * FROM user JOIN item ON user.id = history.id").print()
 
-val schemaPeopleStream = streamSqlContext.createSchemaDStream(people)
-schemaPeopleStream.registerAsTable("people")
-
-val teenagers = sql("SELECT name FROM people WHERE age >= 10 && age <= 19")
-
-// The results of SQL queries are themselves DStreams and support all the normal operations
-teenagers.map(t => "Name: " + t(0)).print()
-ssc.start()
-ssc.awaitTerminationOrTimeout(30 * 1000)
-ssc.stop()
-Stream Relation Join
-
-val userStream: DStream[User]
-streamSqlContext.registerDStreamAsTable(userStream, "user")
-
-val itemStream: DStream[Item]
-streamSqlContext.registerDStreamAsTable(itemStream, "item")
-
-sql("SELECT * FROM user JOIN item ON user.id = item.id").print()
-
-val historyItem: DataFrame
-historyItem.registerTempTable("history")
-sql("SELECT * FROM user JOIN item ON user.id = history.id").print()
 Time Based Windowing Join/Aggregation
 
 sql(
