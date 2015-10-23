@@ -1,4 +1,4 @@
-#Spark-CEP Wiki
+#Spark CEP Wiki
 
 ##Getting Started
 * [Introduction](https://github.com/Samsung/spark-cep/blob/master/README.md)
