@@ -1,7 +1,7 @@
 #Spark-CEP Wiki
 
 ##Getting Started
-* [Introduction](https://github.com/samsung/spark-cep/wiki/Introduction)
+* [Introduction](https://github.com/Samsung/spark-cep/tree/master)
 
 ##About
 * [Governance](https://github.com/samsung/spark-cep/wiki/Governance)
