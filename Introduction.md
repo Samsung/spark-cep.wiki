@@ -99,3 +99,19 @@ Spark-CEP is built with sbt, you could use sbt related commands to test/compile/
 Spark-CEP is built on >= Spark-1.3, you could change the Spark version in Build.scala to the version you wanted, currently Spark-CEP can be worked with Spark version 1.3+.
 
 To use Spark-CEP, put the packaged jar into your environment where Spark could access, you could use spark-submit --jars or other ways.
+
+
+###How to Build and Deploy
+
+
+    spark-submit \
+     --queue dp \
+     --class StreamHQL \
+     --name "CQLDemo_$1" \
+     --master yarn-cluster \
+     --num-executors 4 \
+     --driver-memory 256m \
+     --executor-memory 512m \
+     --executor-cores 1 \
+     --conf spark.default.parallelism=5 \
+     lib/spark-streamsql-assembly-0.1.0-SNAPSHOT.jar "`cat conf/conf.json`" $1 "$2"
