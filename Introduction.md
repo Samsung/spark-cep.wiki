@@ -101,17 +101,25 @@ Spark-CEP is built on >= Spark-1.3, you could change the Spark version in Build.
 To use Spark-CEP, put the packaged jar into your environment where Spark could access, you could use spark-submit --jars or other ways.
 
 
-###How to Build and Deploy
+###How to submit Spark-CEP job
 
-
-    spark-submit \
-     --queue dp \
+    {$SPARK_HOME}/bin/spark-submit \
      --class StreamHQL \
-     --name "CQLDemo_$1" \
+     --name "CQLDemo" \
      --master yarn-cluster \
      --num-executors 4 \
      --driver-memory 256m \
      --executor-memory 512m \
      --executor-cores 1 \
      --conf spark.default.parallelism=5 \
-     lib/spark-streamsql-assembly-0.1.0-SNAPSHOT.jar "`cat conf/conf.json`" $1 "$2"
+     lib/spark-streamsql-assembly-0.1.0-SNAPSHOT.jar \
+     "{ \
+    \"kafka.zookeeper.quorum\": \"amber-zk.gbcl.net:2181/kafka\", \
+    \"redis.shards\": \"shard1\",\
+    \"redis.sentinels\": \"172.16.36.141:26379\",\
+    \"redis.database\": \"0\", \
+    \"redis.expire.sec\": \"600\", \
+    \"spark.sql.shuffle.partitions\": \"10\" \
+    }" \
+    sample_query \
+    SELECT COUNT(DISTINCT t.duid) FROM stream_test OVER (WINDOW '300' SECONDS, SLIDE '5' SECONDS) AS t
