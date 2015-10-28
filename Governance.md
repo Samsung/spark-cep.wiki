@@ -13,7 +13,7 @@ Spark CEP development changes to the code are approved through consensus. We use
 
 | Name | Organization | 
 |:--:|:---:|
-| Junseok Heo | Samsung Electronics Co., Ltd. | 
+| Jun-Seok Heo | Samsung Electronics Co., Ltd. | 
 | Dongwoo Kim | Samsung Electronics Co., Ltd. | 
 | Jaehoon Ko |  Samsung Electronics Co., Ltd.  | 
 | Ohchan Kwon |  Samsung Electronics Co., Ltd. | 
